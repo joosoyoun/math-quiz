@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초등 5학년 수학 퀴즈</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #4a5568;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .quiz-item {
+            background: linear-gradient(135deg, #e0f2ff 0%, #f0f9ff 100%);
+            border-left: 5px solid #3b82f6;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-item:hover {
+            box-shadow: 0 8px 16px rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .question-number {
+            color: #3b82f6;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            color: #2d3748;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-bottom: 10px;
+            transition: border-color 0.3s;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .check-btn {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .check-btn:hover {
+            background: #2563eb;
+            transform: scale(1.05);
+        }
+
+        .solution-btn {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .solution-btn:hover {
+            background: #7c3aed;
+            transform: scale(1.05);
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .correct {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+
+        .solution {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .solution-title {
+            color: #92400e;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .solution-text {
+            color: #78350f;
+            line-height: 1.6;
+        }
+
+        .submit-all {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 30px;
+            border-radius: 12px;
+        }
+
+        .submit-all:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .score-text {
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .canvas-container {
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        canvas {
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 초등 5학년 수학 퀴즈</h1>
+        <p class="subtitle">도형, 곱셈, 나눗셈 문제 10개 | 각 문제를 풀고 답안을 확인해보세요!</p>
+
+        <!-- 문제 1: 정사각형 둘레 -->
+        <div class="quiz-item">
+            <div class="question-number">문제 1</div>
+            <div class="question-text">
+                한 변의 길이가 12cm인 정사각형의 둘레는 몇 cm인가요?
+            </div>
+            <input type="text" class="answer-input" id="answer1" placeholder="답을 입력하세요">
+            <div class="button-group">
+                <button class="check-btn" onclick="checkAnswer(1, 48, 'cm')">답안 확인</button>
+                <button class="solution-btn" onclick="toggleSolution(1)">풀이 보기</button>
+            </div>
+            <div class="feedback" id="feedback1"></div>
+            <div class="solution" id="solution1">
+                <div class="solution-title">💡 풀이</div>
+                <div class="solution-text">
+                    정사각형은 4개의 변이 모두 같습니다.<br>
+                    둘레 = 한 변 × 4<br>
+                    = 12 × 4 = 48cm
+                </div>
+            </div>
+        </div>
+
+        <!-- 문제 2: 직사각형 넓이 -->
+        <div class="quiz-item">
+            <div class="question-number">문제 2</div>
+            <div class="question-text">
+                가로가 15cm, 세로가 8cm인 직사각형의 넓이는 몇 cm²인가요?
+            </div>
+            <input type="text" class="answer-input" id="answer2" placeholder="답을 입력하세요">
+            <div class="button-group">
+                <button class="check-btn" onclick="checkAnswer(2, 120, 'cm²')">답안 확인</button>
+                <button class="solution-btn" onclick="toggleSolution(2)">풀이 보기</button>
+            </div>
+            <div class="feedback" id="feedback2"></div>
+            <div class="solution" id="solution2">
+                <div class="solution-title">💡 풀이</div>
+                <div class="solution-text">
+                    직사각형의 넓이 = 가로 × 세로<br>
+                    = 15 × 8 = 120cm²
+                </div>
+            </div>
+        </div>
+
+        <!-- 문제 3: 곱셈 -->
+        <div class="quiz-item">
+            <div class="question-number">문제 3</div>
+            <div class="question-text">
+                한 상자에 사과가 24개씩 들어있습니다. 13상자에는 사과가 모두 몇 개 있나요?
+            </div>
+            <input type="text" class="answer-input" id="answer3" placeholder="답을 입력하세요">
+            <div class="button-group">
+                <button class="check-btn" onclick="checkAnswer(3, 312, '개')">답안 확인</button>
+                <button class="solution-btn" onclick="toggleSolution(3)">풀이 보기</button>
+            </div>
+            <div class="feedback" id="feedback3"></div>
+            <div class="solution" id="solution3">
+                <div class="solution-title">💡 풀이</div>
+                <div class="solution-text">
+                    전체 사과 개수 = 한 상자의 사과 × 상자 수<br>
+                    = 24 × 13<br>
+                    = 24 × 10 + 24 × 3<br>
+                    = 240 + 72 = 312개
+                </div>
+            </div>
+        </div>
+
+        <!-- 문제 4: 나눗셈 -->
+        <div class="quiz-item">
+            <div class="question-number">문제 4</div>
+            <div class="question-text">
+                연필 156자루를 12명의 학생에게 똑같이 나누어 주려고 합니다. 한 명당 몇 자루씩 받게 되나요?
+            </div>
+            <input type="text" class="answer-input" id="answer4" placeholder="답을 입력하세요">
+            <div class="button-group">
+                <button class="check-btn" onclick="checkAnswer(4, 13, '자루')">답안 확인</button>
+                <button class="solution-btn" onclick="toggleSolution(4)">풀이 보기</button>
+            </div>
+            <div class="feedback" id="feedback4"></div>
+            <div class="solution" id="solution4">
+                <div class="solution-title">💡 풀이</div>
+                <div class="solution-text">
+                    한 명당 받는 연필 수 = 전체 연필 수 ÷ 학생 수<br>
+                    = 156 ÷ 12 = 13자루
+                </div>
+            </div>
+        </div>
+
+        <!-- 문제 5: 삼각형 넓이 -->
+        <div class="quiz-item">
+            <div class="question-number">문제 5</div>
+            <div class="question-text">
+                밑변이 16cm이고 높이가 9cm인 삼각형의 넓이는 몇 cm²인가요?
+            </div>
+            <input type="text" class="answer-input" id="answer5" placeholder="답을 입력하세요">
+            <div class="button-group">
+                <button class="check-btn" onclick="checkAnswer(5, 72, 'cm²')">답안 확인</button>
+                <button class="solution-btn" onclick="toggleSolution(5)">풀이 보기</button>
+            </div>
+            <div class="feedback" id="feedback5"></div>
+            <div class="solution" id="solution5">
+                <div class="solution-title">💡 풀이</div>
+                <div class="solution-text">
+                    삼각형의 넓이 = (밑변 × 높이) ÷ 2<br>
+                    = (16 × 9) ÷ 2<br>
+                    = 144 ÷ 2 = 72cm²
+                </div>
+            </div>
+        </div>
+
+        <!-- 문제 6: 곱셈 -->
+        <div class="quiz-item">
+            <div class="question-number">문제 6</div>
+            <div class="question-text">
+                36 × 25 = ?
+            </div>
+            <input type="text" class="answer-input" id="answer6" placeholder="답을 입력하세요">
+            <div class="button-group">
+                <button class="check-btn" onclick="checkAnswer(6, 900, '')">답안 확인</button>
+                <button class="solution-btn" onclick="toggleSolution(6)">풀이 보기</button>
+            </div>
+            <div class="feedback" id="feedback6"></div>
+            <div class="solution" id="solution6">
+                <div class="solution-title">💡 풀이</div>
+                <div class="solution-text">
+                    36 × 25<br>
+                    = 36 × 100 ÷ 4 (25 = 100 ÷ 4)<br>
+                    = 3600 ÷ 4 = 900<br>
+                    <br>
+                    또는<br>
+                    = (30 + 6) × 25<br>
+                    = 750 + 150 = 900
+                </div>
+            </div>
+        </div>
+
+        <!-- 문제 7: 나눗셈 -->
+        <div class="quiz-item">
+            <div class="question-number">문제 7</div>
+            <div class="question-text">
+                845 ÷ 13 = ?
+            </div>
+            <input type="text" class="answer-input" id="answer7" placeholder="답을 입력하세요">
+            <div class="button-group">
+                <button class="check-btn" onclick="checkAnswer(7, 65, '')">답안 확인</button>
+                <button class="solution-btn" onclick="toggleSolution(7)">풀이 보기</button>
+            </div>
+            <div class="feedback" id="feedback7"></div>
+            <div class="solution" id="solution7">
+                <div class="solution-title">💡 풀이</div>
+                <div class="solution-text">
+                    845 ÷ 13을 세로셈으로 계산하면:<br>
+                    13 × 60 = 780<br>
+                    845 - 780 = 65<br>
+                    13 × 5 = 65<br>
+                    따라서 60 + 5 = 65
+                </div>
+            </div>
+        </div>
+
+        <!-- 문제 8: 평행사변형 넓이 -->
+        <div class="quiz-item">
+            <div class="question-number">문제 8</div>
+            <div class="question-text">
+                밑변이 14cm이고 높이가 11cm인 평행사변형의 넓이는 몇 cm²인가요?
+            </div>
+            <input type="text" class="answer-input" id="answer8" placeholder="답을 입력하세요">
+            <div class="button-group">
+                <button class="check-btn" onclick="checkAnswer(8, 154, 'cm²')">답안 확인</button>
+                <button class="solution-btn" onclick="toggleSolution(8)">풀이 보기</button>
+            </div>
+            <div class="feedback" id="feedback8"></div>
+            <div class="solution" id="solution8">
+                <div class="solution-title">💡 풀이</div>
+                <div class="solution-text">
+                    평행사변형의 넓이 = 밑변 × 높이<br>
+                    = 14 × 11 = 154cm²
+                </div>
+            </div>
+        </div>
+
+        <!-- 문제 9: 곱셈 응용 -->
+        <div class="quiz-item">
+            <div class="question-number">문제 9</div>
+            <div class="question-text">
+                한 권에 2,400원인 공책을 17권 샀습니다. 모두 얼마를 내야 하나요?
+            </div>
+            <input type="text" class="answer-input" id="answer9" placeholder="답을 입력하세요">
+            <div class="button-group">
+                <button class="check-btn" onclick="checkAnswer(9, 40800, '원')">답안 확인</button>
+                <button class="solution-btn" onclick="toggleSolution(9)">풀이 보기</button>
+            </div>
+            <div class="feedback" id="feedback9"></div>
+            <div class="solution" id="solution9">
+                <div class="solution-title">💡 풀이</div>
+                <div class="solution-text">
+                    전체 가격 = 한 권 가격 × 권 수<br>
+                    = 2,400 × 17<br>
+                    = 2,400 × 10 + 2,400 × 7<br>
+                    = 24,000 + 16,800 = 40,800원
+                </div>
+            </div>
+        </div>
+
+        <!-- 문제 10: 나눗셈 응용 -->
+        <div class="quiz-item">
+            <div class="question-number">문제 10</div>
+            <div class="question-text">
+                길이가 672cm인 철사를 24cm씩 잘라서 정사각형을 만들려고 합니다. 정사각형을 몇 개 만들 수 있나요?<br>
+                (정사각형 한 개의 둘레가 24cm입니다)
+            </div>
+            <input type="text" class="answer-input" id="answer10" placeholder="답을 입력하세요">
+            <div class="button-group">
+                <button class="check-btn" onclick="checkAnswer(10, 28, '개')">답안 확인</button>
+                <button class="solution-btn" onclick="toggleSolution(10)">풀이 보기</button>
+            </div>
+            <div class="feedback" id="feedback10"></div>
+            <div class="solution" id="solution10">
+                <div class="solution-title">💡 풀이</div>
+                <div class="solution-text">
+                    정사각형 한 개를 만드는데 필요한 철사 = 24cm<br>
+                    만들 수 있는 정사각형 수 = 전체 철사 길이 ÷ 한 개당 필요한 길이<br>
+                    = 672 ÷ 24 = 28개
+                </div>
+            </div>
+        </div>
+
+        <button class="submit-all" onclick="submitAll()">전체 채점하기</button>
+        
+        <div class="score-display" id="scoreDisplay">
+            <div class="score-text" id="scoreText"></div>
+        </div>
+    </div>
+
+    <script>
+        const answers = [
+            { num: 1, correct: 48, unit: 'cm' },
+            { num: 2, correct: 120, unit: 'cm²' },
+            { num: 3, correct: 312, unit: '개' },
+            { num: 4, correct: 13, unit: '자루' },
+            { num: 5, correct: 72, unit: 'cm²' },
+            { num: 6, correct: 900, unit: '' },
+            { num: 7, correct: 65, unit: '' },
+            { num: 8, correct: 154, unit: 'cm²' },
+            { num: 9, correct: 40800, unit: '원' },
+            { num: 10, correct: 28, unit: '개' }
+        ];
+
+        function checkAnswer(questionNum, correctAnswer, unit) {
+            const userAnswer = document.getElementById('answer' + questionNum).value.trim();
+            const feedback = document.getElementById('feedback' + questionNum);
+            
+            // 숫자만 추출
+            const numericAnswer = parseFloat(userAnswer.replace(/[^0-9.-]/g, ''));
+            
+            feedback.style.display = 'block';
+            
+            if (numericAnswer === correctAnswer) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ 정답입니다! 잘했어요! 🎉';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `✗ 틀렸어요. 정답은 ${correctAnswer}${unit}입니다. 다시 한 번 풀어보세요!`;
+            }
+        }
+
+        function toggleSolution(questionNum) {
+            const solution = document.getElementById('solution' + questionNum);
+            if (solution.style.display === 'none' || solution.style.display === '') {
+                solution.style.display = 'block';
+            } else {
+                solution.style.display = 'none';
+            }
+        }
+
+        function submitAll() {
+            let correctCount = 0;
+            
+            answers.forEach(answer => {
+                const userAnswer = document.getElementById('answer' + answer.num).value.trim();
+                const numericAnswer = parseFloat(userAnswer.replace(/[^0-9.-]/g, ''));
+                
+                if (numericAnswer === answer.correct) {
+                    correctCount++;
+                }
+                
+                checkAnswer(answer.num, answer.correct, answer.unit);
+            });
+            
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const scoreText = document.getElementById('scoreText');
+            
+            scoreDisplay.style.display = 'block';
+            
+            let message = '';
+            if (correctCount === 10) {
+                message = '🏆 완벽해요! 10문제 모두 맞혔어요!';
+            } else if (correctCount >= 8) {
+                message = `😊 아주 잘했어요! ${correctCount}개 맞혔어요!`;
+            } else if (correctCount >= 6) {
+                message = `👍 좋아요! ${correctCount}개 맞혔어요!`;
+            } else {
+                message = `💪 ${correctCount}개 맞혔어요! 틀린 문제의 풀이를 보고 다시 도전해보세요!`;
+            }
+            
+            scoreText.textContent = message + ` (${correctCount}/10)`;
+            
+            // 점수 표시 위치로 스크롤
+            scoreDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // 엔터키로 답안 제출
+        document.querySelectorAll('.answer-input').forEach((input, index) => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const questionNum = index + 1;
+                    const answer = answers[index];
+                    checkAnswer(questionNum, answer.correct, answer.unit);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
